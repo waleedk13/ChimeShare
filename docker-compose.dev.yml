@@ -1,0 +1,28 @@
+# Development-specific Docker Compose override
+# Use: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  postgres:
+    environment:
+      # Development-specific environment variables
+      POSTGRES_INITDB_ARGS: "--auth-host=trust"
+    ports:
+      - "5432:5432"
+    # volumes:
+      # Mount additional development scripts (disabled until seed data is ready)
+      # - ./docker/postgres/dev-data.sql:/docker-entrypoint-initdb.d/02-dev-data.sql
+
+  redis:
+    ports:
+      - "6379:6379"
+    # Remove password requirement for development
+    command: redis-server --appendonly yes
+
+  # Development tools - always enabled in dev mode
+  pgadmin:
+    profiles: []  # Remove profile restriction
+    
+  redis-commander:
+    profiles: []  # Remove profile restriction
